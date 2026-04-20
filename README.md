@@ -1,5 +1,3 @@
-# index.html..
-Sistema web donde puedes escanear tu credencial para el acceso a tu escuela
 <!DOCTYPE html>
 <html lang="es">
 <head>
