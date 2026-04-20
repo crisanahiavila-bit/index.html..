@@ -2,26 +2,20 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Control de Acceso CONALEP</title>
+<title>Acceso CONALEP</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 
 <style>
 body {
-    margin: 0;
     font-family: Arial;
     text-align: center;
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
     color: white;
 }
 
-.container {
-    margin-top: 40px;
-}
-
 #reader {
-    width: 280px;
+    width: 300px;
     margin: auto;
     border-radius: 15px;
     overflow: hidden;
@@ -33,7 +27,6 @@ body {
     border-radius: 10px;
     font-weight: bold;
 }
-
 .success { background: #00c853; }
 .error { background: #d50000; }
 </style>
@@ -41,23 +34,22 @@ body {
 
 <body>
 
-<div class="container">
-    <h2>🎓 CONALEP 109</h2>
-    <p>Escanea tu credencial</p>
+<h2>📷 Escaneo de Credencial</h2>
+<p>CONALEP 109</p>
 
-    <div id="reader"></div>
-    <div id="status">Esperando escaneo...</div>
-</div>
+<div id="reader"></div>
+<div id="status">Esperando escaneo...</div>
 
 <script>
-function onScanSuccess(texto) {
+function onScanSuccess(decodedText) {
 
-    if (texto.length >= 6) {
-        document.getElementById("status").innerHTML =
-        "✅ Acceso permitido<br>Matrícula: " + texto;
+    // Ejemplo de validación
+    if (decodedText.length >= 8) {
+        document.getElementById("status").innerText =
+        "✅ Acceso permitido\nMatrícula: " + decodedText;
         document.getElementById("status").className = "success";
     } else {
-        document.getElementById("status").innerHTML =
+        document.getElementById("status").innerText =
         "❌ Acceso denegado";
         document.getElementById("status").className = "error";
     }
@@ -65,7 +57,7 @@ function onScanSuccess(texto) {
 
 let scanner = new Html5QrcodeScanner(
     "reader",
-    { fps: 10, qrbox: 200 }
+    { fps: 10, qrbox: 250 }
 );
 
 scanner.render(onScanSuccess);
